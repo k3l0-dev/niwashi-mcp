@@ -741,7 +741,7 @@ wheels = [
 
 [[package]]
 name = "niwashi-mcp"
-version = "3.0.0rc2"
+version = "3.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastmcp" },

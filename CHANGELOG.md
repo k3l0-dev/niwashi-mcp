@@ -9,7 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — versioning 
 
 ---
 
-## [3.0.0] - 2026-11-25
+## [3.0.0] - 2026-12-25
 
 **Fewer tokens for the same answers, no secrets in the agent's context, and APIC
 refusals that can no longer pass for data.** `query` and `get_by_dn` take
@@ -2050,7 +2050,10 @@ First public open-source release.
 
 ---
 
-[Unreleased]: https://github.com/k3l0-dev/niwashi-mcp/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/k3l0-dev/niwashi-mcp/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/k3l0-dev/niwashi-mcp/compare/v2.1.1...v3.0.0
+[2.1.1]: https://github.com/k3l0-dev/niwashi-mcp/compare/v2.1.0...v2.1.1
+[2.1.0]: https://github.com/k3l0-dev/niwashi-mcp/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/k3l0-dev/niwashi-mcp/compare/v1.2.2...v2.0.0
 [1.2.2]: https://github.com/k3l0-dev/niwashi-mcp/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/k3l0-dev/niwashi-mcp/compare/v1.2.0...v1.2.1
