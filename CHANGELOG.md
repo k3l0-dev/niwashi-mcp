@@ -21,7 +21,7 @@ and session tokens in clear, in objects and in its own audit and event records;
 they are now redacted, and requests that would reveal one are refused. An
 invalid `eq`/`ne` value, which the APIC answers with HTTP 301 and an error
 object, used to read as `count: 1`; any non-2xx or `imdata` error now raises.
-The server moves to fastmcp 4.2.6 and niwaki 2.2.
+The server moves to fastmcp 4.2 and niwaki 2.2.
 
 **Upgrading from 2.x — what can break:** a reverse proxy on the same machine
 needs `MCP_ALLOWED_HOSTS` (or every request gets `421`); unknown attribute names
@@ -347,6 +347,12 @@ grouping on them is refused; `python main.py` is removed. See the README's
   `fixture-scope`, which keeps the current loop behaviour. Lock only; no runtime
   change.
 
+- **The lock was refreshed before the release** (#48): fastmcp 4.2.6 → 4.2.11,
+  the MCP SDK 2.3.0 → 2.4.0, httpx 0.28.1 → 0.29.0, opentelemetry-api 1.45.2 →
+  1.46.2 and ruff 0.17.6 → 0.17.8. Lock only: the floors in `pyproject.toml` are
+  unchanged, no source changed, and the suite and the recorded baseline pass
+  unmodified on the new versions. See Security for what the fastmcp move closes.
+
 - **`get_schema` samples very long enumerations.** A property's `options` is
   cut at max(`list_limit`, 100) and the entry gains `optionsTruncated:
   {returned, total, note}`. `faultInst.code` enumerates 80,512 values, so
@@ -628,10 +634,11 @@ grouping on them is refused; `python main.py` is removed. See the README's
   and none is a documented client.
 
 - **The FastMCP 4.2.6 / MCP 2.3 move closes one published advisory and the
-  hardening that came with it.** Checked against GitHub's advisory database and
-  the FastMCP repository's own advisory list (which is ahead of it): of the 25
-  advisories published for `fastmcp`, **one** is open on 3.4.11 and fixed only on the
-  4.x line, and 4.2.6 is outside the range of every one. For the MCP SDK, the
+  hardening that came with it.** Checked on 25 November against GitHub's advisory
+  database and the FastMCP repository's own advisory list (which is ahead of it):
+  of the 25 advisories then published for `fastmcp`, **one** is open on 3.4.11 and
+  fixed only on the 4.x line, and 4.2.6 is outside the range of every one. Those
+  published since are in the next entry. For the MCP SDK, the
   advisories the old `mcp>=1.30.0` floor covered are fixed on 2.x at 2.2.0, so
   `mcp>=2.3` (which FastMCP 4 requires) keeps all of them closed. None of the
   locked packages has a published advisory at its locked version.
@@ -673,6 +680,81 @@ grouping on them is refused; `python main.py` is removed. See the README's
   - **authlib, keyring and their dependencies leave the tree.** FastMCP 4 no
     longer pulls `authlib`, so the seven `authlib` advisories listed below stop
     being carried at all, not merely patched.
+
+- **The lock moves fastmcp 4.2.6 → 4.2.11, past the 15 advisories FastMCP
+  published in December** (#48). All 15 name 4.2.6 in their affected range and
+  were published between 4 and 22 December, after the move above. They are in
+  the FastMCP repository's advisory list and not yet in GitHub's advisory
+  database, so `pip-audit` reports nothing on the 4.2.6 lock: the audit job
+  could not have caught them, and the repository's list is where they were read.
+
+  **Reachable by this server:** none. Each was checked against the code: the
+  server registers no resource template, mounts and proxies nothing, runs no
+  FastMCP client, configures no FastMCP auth provider or OpenAPI provider, and
+  no tool keeps session state or asks the client for input. By the release that
+  fixes each:
+
+  - **fastmcp 4.2.11** —
+    [GHSA-6hqr-xhrp-282v](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-6hqr-xhrp-282v)
+    (high): with stateless HTTP, an authenticated user could send a chosen
+    `Mcp-Session-Id` and work in another user's session data. This server does
+    run `stateless_http=True`, the one condition it meets; the rest needs
+    FastMCP token authentication and session-scoped data, and it has neither.
+    [GHSA-c2xp-w798-5c6j](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c2xp-w798-5c6j)
+    (high, a malicious server makes the FastMCP client call the wrong function)
+    and
+    [GHSA-7mhg-vrpr-rxvq](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-7mhg-vrpr-rxvq)
+    (medium, the OAuth client sends its refresh token to the MCP server): client
+    code. [GHSA-qj57-rjw3-rgx3](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-qj57-rjw3-rgx3)
+    (medium): FastMCP's OAuth routes read request bodies of any size. Those
+    routes exist only with a FastMCP auth provider; the RFC 9728 metadata served
+    here comes from this server's own middleware.
+  - **fastmcp 4.2.10** —
+    [GHSA-6755-568w-5m9m](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-6755-568w-5m9m)
+    (medium): a snake-case `request_state` skipped the sealing of multi-round-trip
+    state. No tool here reads `ctx.request_state`.
+    [GHSA-39xr-fv37-m88f](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-39xr-fv37-m88f)
+    and
+    [GHSA-cvh9-vvj6-7pf6](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-cvh9-vvj6-7pf6)
+    (medium): OpenAPI tools.
+    [GHSA-jqv4-p99g-86r2](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-jqv4-p99g-86r2)
+    (low): the `fastmcp dev apps` host, a development command.
+  - **fastmcp 4.2.9** —
+    [GHSA-8wrm-97hg-3347](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-8wrm-97hg-3347)
+    (high): a server started on loopback accepted any `Host` and `Origin`,
+    because FastMCP's check was off by default. It is the DNS-rebinding hole of
+    the first entry in this section, and this server did not depend on the
+    default: it passes `host_origin_protection="auto"` itself.
+    [GHSA-j4mm-jcg5-fw93](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-j4mm-jcg5-fw93)
+    (high): a crafted `resources/read` URI stalled the event loop on a resource
+    template holding several variables in one path segment. The skill is served
+    as two fixed URIs and the server's registry lists no template.
+    [GHSA-g3qv-ccc3-7v63](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-g3qv-ccc3-7v63)
+    (high, tokens without a subject shared session state) and
+    [GHSA-4wv4-fj64-gpmg](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-4wv4-fj64-gpmg)
+    (medium, `OAuthProxy` merged users of different identity providers): FastMCP
+    token authentication.
+    [GHSA-6gh9-rqmj-453h](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-6gh9-rqmj-453h)
+    (medium): OpenAPI tools.
+  - **fastmcp 4.2.8** —
+    [GHSA-97m6-p7v2-w9h7](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-97m6-p7v2-w9h7)
+    (high): an authenticated proxy forwarded the client's bearer token to its
+    backend. No proxy.
+  - **fastmcp 4.2.7** —
+    [GHSA-53cj-f5h2-r9x2](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-53cj-f5h2-r9x2)
+    (medium): on a gateway that mounts or proxies a backend, another spelling of
+    a URI read a resource the gateway denied. A single server is not affected.
+
+  Three more advisories fixed in the same releases are for packages this server
+  does not install: `fastmcp-tasks`
+  ([GHSA-rr78-9cpj-xghq](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-rr78-9cpj-xghq),
+  [GHSA-c9jv-cqx3-hjv6](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c9jv-cqx3-hjv6))
+  and `fastmcp-events`
+  ([GHSA-69q6-8rx2-mw2c](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-69q6-8rx2-mw2c)).
+
+  The floor stays `fastmcp>=4.2.6`, since none of the 15 is reached. The other
+  packages bumped in the same lock (`mcp` 2.4.0, `httpx` 0.29.0,
+  `opentelemetry-api` 1.46.2, `ruff` 0.17.8) have no advisory involved.
 
 - **`query`, `get_by_dn` and `count` no longer hand an agent the secrets an APIC
   returns in clear.** Measured on a 6.0(9c) lab fabric before the fix: the

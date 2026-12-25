@@ -341,7 +341,7 @@ agent sees. Everything else is additive.
 | Secrets the APIC returns in clear (device credentials, SNMP communities, session tokens, and their echoes in audit and event records) read `<redacted>`; filters, `order_by` and `group_by` on them, and DNs that spell one, are refused | Nothing to configure, and there is no opt-out |
 | `python main.py` is removed | Start with `niwashi-mcp` or `python -m niwashi_mcp.main` |
 
-The server now runs on fastmcp 4.2.6 and the MCP SDK 2.x; the wire protocol
+The server now runs on fastmcp 4.2 and the MCP SDK 2.x; the wire protocol
 clients see is unchanged, and Claude Code was checked against it. Full detail:
 [CHANGELOG.md](CHANGELOG.md).
 
