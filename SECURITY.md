@@ -4,6 +4,7 @@
 
 | Version | Supported |
 |---|---|
+| 3.x | ✅ |
 | 2.x | ✅ |
 | 1.x | ✗ — superseded by 2.0 |
 | < 1.0 | ✗ |
