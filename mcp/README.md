@@ -1,4 +1,6 @@
 # niwashi-mcp
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-k3l0-dev-niwashi-mcp-d608ca3d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-k3l0-dev-niwashi-mcp-d608ca3d)
+
 
 **MCP server for Cisco ACI (APIC).** It reads the fabric's own object model
 rather than a fixed list of endpoints, so an LLM agent can navigate all 15,452

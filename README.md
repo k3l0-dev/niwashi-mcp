@@ -19,6 +19,8 @@ so any LLM can reach all 15,452 classes with no hardcoded class knowledge.</p>
 [![Commercial License](https://img.shields.io/badge/license-Commercial-orange)](LICENSE-COMMERCIAL.md)
 [![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastMCP](https://img.shields.io/badge/FastMCP-4.2+-00C896)](https://github.com/jlowin/fastmcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-k3l0-dev-niwashi-mcp-d608ca3d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-k3l0-dev-niwashi-mcp-d608ca3d)
+
 <br/>
 
 ![Cisco ACI](https://img.shields.io/badge/Cisco-ACI-1BA0D7?style=flat-square&logo=cisco&logoColor=white)
