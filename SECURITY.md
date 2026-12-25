@@ -5,9 +5,13 @@
 | Version | Supported |
 |---|---|
 | 3.x | ✅ |
-| 2.x | ✅ |
+| 2.x | ✗ — superseded by 3.0 |
 | 1.x | ✗ — superseded by 2.0 |
 | < 1.0 | ✗ |
+
+Fixes are released on 3.x only. 2.x returns the secrets described below in
+clear and does not validate the `Host` header; both are fixed in 3.0 and are
+not backported. See [Upgrading from 2.x](README.md#upgrading-from-2x).
 
 ## Reporting a vulnerability
 
