@@ -601,12 +601,11 @@ Any scoring change must be:
    The `--verbose` flag lists every miss and near-miss with the top-3 it returned
    instead.
 
-2. **Gated in CI.** Three layers, deliberately different in strictness:
+2. **Gated in CI.** Two layers, deliberately different in strictness:
 
    | Gate | Asserts |
    |---|---|
-   | `tests/unit/test_search_source.py` | **Equality** — R@1 = 0.783784, R@5 = 0.945946, MRR = 0.846171 over the catalogue index, plus a 3 s ceiling on the index build and the "built once" invariant |
-   | `tests/eval/test_search_quality.py` | **Floors** — R@1 ≥ 60 %, R@5 ≥ 85 %, golden set ≥ 50 queries |
+   | `tests/unit/test_search_source.py` | **Equality** — R@1 = 0.783784, R@5 = 0.945946, MRR = 0.846171 over the catalogue index, plus a 3 s ceiling on the index build, the "built once" invariant and a golden set of at least 50 queries |
    | `tests/perf/test_search_perf.py` | **Budgets** — a single search < 200 ms and 100 consecutive searches < 2 s over a synthetic 15 k-entry index |
 
    A deliberate change to the scorer will break the equality assertions first;
