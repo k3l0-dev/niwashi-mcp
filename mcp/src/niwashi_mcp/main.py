@@ -3,7 +3,7 @@
 """
 main.py
 
-Schema-driven FastMCP server for Cisco ACI APIC — v2.1.1.
+Schema-driven FastMCP server for Cisco ACI APIC.
 
 Architecture
 ------------
