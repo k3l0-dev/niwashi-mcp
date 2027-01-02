@@ -17,6 +17,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — versioning 
   `pydantic_core.from_json()`, which rejects overly nested JSON before model
   validation, and formatted log messages are truncated at 4,096 characters.
 
+- **`LICENSE-COMMERCIAL.md` lists the no-cost uses as the licence does.** Its
+  summary named five kinds of noncommercial use in its own words, and left out
+  some the PolyForm Noncommercial 1.0.0 text names (public safety or health and
+  environmental protection organizations). It now follows the licence's own
+  two clauses: any noncommercial purpose, personal use included,
+  and use by a charitable organization, educational institution, public
+  research organization, public safety or health organization, environmental
+  protection organization or government institution. It also says that
+  `LICENSE` is the text that applies. The licence itself is unchanged: it is
+  still the standard PolyForm Noncommercial 1.0.0.
+
 ### Fixed
 
 - **The docstring of `main.py` no longer names a version** (#54). It still read
