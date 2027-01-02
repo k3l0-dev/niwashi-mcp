@@ -28,11 +28,45 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — versioning 
   `LICENSE` is the text that applies. The licence itself is unchanged: it is
   still the standard PolyForm Noncommercial 1.0.0.
 
+- **Starlette is declared as a direct dependency** (`starlette>=1.3.1,<2`). The
+  three middlewares import it (`middleware/auth.py`, `health.py`, `oauth.py`),
+  and until now it only arrived through fastmcp. The lock already held 1.3.1,
+  so no version moves; see Security for the floor.
+
 ### Fixed
 
 - **The docstring of `main.py` no longer names a version** (#54). It still read
   `v2.1.1` in the published 3.0.0. The version is numbered in `pyproject.toml`
   only, and `serverInfo.version` reads it from the installed metadata.
+
+### Security
+
+- **The new `starlette>=1.3.1` floor keeps an install from resolving a release
+  with a published advisory.** fastmcp only requires 1.0.1, and four advisories
+  were published on releases between that and 1.3.1. Nothing is fixed in the
+  lock, which already held 1.3.1; the floor makes a `uvx`/`pip` install hold the
+  same line. Each was checked against this server's code:
+
+  - [GHSA-jp82-jpqv-5vv3](https://github.com/advisories/GHSA-jp82-jpqv-5vv3)
+    (low, CVE-2026-54282, fixed in 1.3.0): a request path that does not start
+    with `/` moves the host of `request.url`. Touched, without effect:
+    `ApiKeyMiddleware` and `OAuthDiscoveryMiddleware` read `request.url.path`
+    before routing, and per the advisory such a request leaves that path empty,
+    which matches none of the unauthenticated paths, so the request needs a key
+    like any other. Neither reads `request.url.hostname`.
+  - [GHSA-82w8-qh3p-5jfq](https://github.com/advisories/GHSA-82w8-qh3p-5jfq)
+    (high, CVE-2026-54283, fixed in 1.3.1): `request.form()` ignored its size
+    limits for URL-encoded bodies. Not reached: this server parses no form, and
+    the only callers in its dependencies are the OAuth handlers of fastmcp and
+    the MCP SDK, which are mounted only when an auth provider is configured.
+    None is.
+  - [GHSA-x746-7m8f-x49c](https://github.com/advisories/GHSA-x746-7m8f-x49c)
+    (medium, CVE-2026-48817, fixed in 1.1.0): `HTTPEndpoint` dispatched
+    arbitrary HTTP methods to attributes. Not reached: neither this server nor
+    fastmcp, the MCP SDK or sse-starlette uses `HTTPEndpoint`.
+  - [GHSA-wqp7-x3pw-xc5r](https://github.com/advisories/GHSA-wqp7-x3pw-xc5r)
+    (high, CVE-2026-48818, fixed in 1.1.0): `StaticFiles` followed UNC paths on
+    Windows. Not reached: no static files are served.
 
 ---
 

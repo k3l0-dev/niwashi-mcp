@@ -750,6 +750,7 @@ dependencies = [
     { name = "niwaki" },
     { name = "opentelemetry-api" },
     { name = "python-dotenv" },
+    { name = "starlette" },
 ]
 
 [package.dev-dependencies]
@@ -768,6 +769,7 @@ requires-dist = [
     { name = "niwaki", specifier = ">=2.2,<2.3" },
     { name = "opentelemetry-api", specifier = ">=1.45.2" },
     { name = "python-dotenv", specifier = ">=1.0,<2.0" },
+    { name = "starlette", specifier = ">=1.3.1,<2" },
 ]
 
 [package.metadata.requires-dev]
