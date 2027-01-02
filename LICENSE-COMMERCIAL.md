@@ -26,7 +26,12 @@ A commercial license is required if you:
 - Redistribute niwashi-mcp as part of a paid or proprietary solution.
 - Use niwashi-mcp in any context where commercial advantage or monetary compensation is involved.
 
-Noncommercial uses — personal projects, academic research, charitable organizations, public research institutions, government bodies — are covered by the PolyForm Noncommercial License at no cost.
+The PolyForm Noncommercial License covers the following at no cost:
+
+- Any noncommercial purpose, including personal use for research, experiment, testing, study or hobby projects with no anticipated commercial application.
+- Use by a charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization or government institution, regardless of the source of its funding.
+
+This page summarises the license and does not change it: the text in [LICENSE](LICENSE) is the one that applies.
 
 ---
 
