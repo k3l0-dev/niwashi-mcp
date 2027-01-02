@@ -7,6 +7,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — versioning 
 
 ## [Unreleased]
 
+---
+
+## [3.0.1] - 2027-01-02
+
+**Maintenance release: no behaviour change.** Starlette, which the middlewares
+import, is now a declared dependency with a floor past four published
+advisories; none of them reached this server. The lock moves the MCP SDK to
+2.4.1, and `LICENSE-COMMERCIAL.md` describes the no-cost uses in the licence's
+own terms.
+
 ### Changed
 
 - **The lock moves the MCP SDK 2.4.0 → 2.4.1** (#53). Lock only: the floor in
@@ -17,21 +27,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — versioning 
   `pydantic_core.from_json()`, which rejects overly nested JSON before model
   validation, and formatted log messages are truncated at 4,096 characters.
 
-- **`LICENSE-COMMERCIAL.md` lists the no-cost uses as the licence does.** Its
-  summary named five kinds of noncommercial use in its own words, and left out
-  some the PolyForm Noncommercial 1.0.0 text names (public safety or health and
-  environmental protection organizations). It now follows the licence's own
-  two clauses: any noncommercial purpose, personal use included,
-  and use by a charitable organization, educational institution, public
-  research organization, public safety or health organization, environmental
-  protection organization or government institution. It also says that
-  `LICENSE` is the text that applies. The licence itself is unchanged: it is
-  still the standard PolyForm Noncommercial 1.0.0.
+- **`LICENSE-COMMERCIAL.md` lists the no-cost uses as the licence does** (#56).
+  Its summary named five kinds of noncommercial use in its own words, and left
+  out some the PolyForm Noncommercial 1.0.0 text names (public safety or health
+  and environmental protection organizations). It now follows the licence's
+  own two clauses: any noncommercial purpose, personal use included, and use by
+  a charitable organization, educational institution, public research
+  organization, public safety or health organization, environmental protection
+  organization or government institution. It also says that `LICENSE` is the
+  text that applies. The licence itself is unchanged: it is still the standard
+  PolyForm Noncommercial 1.0.0.
 
-- **Starlette is declared as a direct dependency** (`starlette>=1.3.1,<2`). The
-  three middlewares import it (`middleware/auth.py`, `health.py`, `oauth.py`),
-  and until now it only arrived through fastmcp. The lock already held 1.3.1,
-  so no version moves; see Security for the floor.
+- **Starlette is declared as a direct dependency** (#57, `starlette>=1.3.1,<2`).
+  The three middlewares import it (`middleware/auth.py`, `health.py`,
+  `oauth.py`), and until now it only arrived through fastmcp. The lock already
+  held 1.3.1, so no version moves; see Security for the floor.
 
 ### Fixed
 
@@ -42,7 +52,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — versioning 
 ### Security
 
 - **The new `starlette>=1.3.1` floor keeps an install from resolving a release
-  with a published advisory.** fastmcp only requires 1.0.1, and four advisories
+  with a published advisory** (#57). fastmcp only requires 1.0.1, and four advisories
   were published on releases between that and 1.3.1. Nothing is fixed in the
   lock, which already held 1.3.1; the floor makes a `uvx`/`pip` install hold the
   same line. Each was checked against this server's code:
@@ -2111,7 +2121,8 @@ First public open-source release.
 
 ---
 
-[Unreleased]: https://github.com/k3l0-dev/niwashi-mcp/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/k3l0-dev/niwashi-mcp/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/k3l0-dev/niwashi-mcp/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/k3l0-dev/niwashi-mcp/compare/v2.1.1...v3.0.0
 [2.1.1]: https://github.com/k3l0-dev/niwashi-mcp/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/k3l0-dev/niwashi-mcp/compare/v2.0.0...v2.1.0
