@@ -41,6 +41,11 @@ dependencies = [
     # one it already imposes, kept direct because main.py imports mcp.types.
     "mcp>=2.3,<3",
     "opentelemetry-api>=1.45.2",
+    # Imported directly by the three middlewares (middleware/auth.py, health.py,
+    # oauth.py), so declared here and not left to arrive through fastmcp. The
+    # floor is the first release past the four advisories published on the
+    # 1.0.1 floor fastmcp imposes (see CHANGELOG, Security).
+    "starlette>=1.3.1,<2",
 ]
 
 [build-system]
