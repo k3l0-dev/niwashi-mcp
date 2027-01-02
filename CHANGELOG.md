@@ -7,6 +7,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — versioning 
 
 ## [Unreleased]
 
+### Changed
+
+- **The lock moves the MCP SDK 2.4.0 → 2.4.1** (#53). Lock only: the floor in
+  `pyproject.toml` stays `mcp>=2.3,<3`, no source changed, and the suite passes
+  unmodified. No published advisory affects 2.4.0, so nothing is listed under
+  Security. Upstream describes 2.4.1 as tighter bounds on request parsing and
+  logging: Streamable HTTP bodies on the 2026-07-28 protocol are decoded with
+  `pydantic_core.from_json()`, which rejects overly nested JSON before model
+  validation, and formatted log messages are truncated at 4,096 characters.
+
+### Fixed
+
+- **The docstring of `main.py` no longer names a version** (#54). It still read
+  `v2.1.1` in the published 3.0.0. The version is numbered in `pyproject.toml`
+  only, and `serverInfo.version` reads it from the installed metadata.
+
 ---
 
 ## [3.0.0] - 2026-12-25
